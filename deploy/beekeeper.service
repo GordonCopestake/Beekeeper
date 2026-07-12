@@ -1,0 +1,27 @@
+[Unit]
+Description=Bee Hive Tracker
+Documentation=file:///home/gordon/source/beekeeper/README.md
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/gordon/source/beekeeper
+Environment=BEEKEEPER_DATA_DIR=/home/gordon/source/beekeeper/data
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/gordon/source/beekeeper/.venv/bin/uvicorn beekeeper.app:app --host 0.0.0.0 --port 8888 --no-access-log
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+
+# The app may write only its persistent data and normal temporary files.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/gordon/source/beekeeper/data
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=default.target
+

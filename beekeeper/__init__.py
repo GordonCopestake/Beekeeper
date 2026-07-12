@@ -1,0 +1,2 @@
+"""Bee Hive Tracker."""
+

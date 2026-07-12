@@ -1,0 +1,12 @@
+services:
+  beekeeper:
+    build: .
+    restart: unless-stopped
+    environment:
+      BEEKEEPER_DATA_DIR: /data
+      BEEKEEPER_HTTPS_ONLY: "true"
+    volumes:
+      - ./data:/data
+    ports:
+      - "127.0.0.1:8888:8888"
+
